@@ -21,13 +21,13 @@ export function OpticalTunnel() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: el,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.6,
+          start: 'top 20%',
+          end: 'bottom 80%',
+          scrub: 0.55,
         },
       });
 
-      // Hypnotic radial tunnel zoom & alternating counter-twist (GPU transforms only)
+      // Continuous radial tunnel zoom & counter-twist across full 0 -> 1 scroll
       rings.forEach((ring, i) => {
         const dir = i % 2 === 0 ? 1 : -1;
         tl.fromTo(
@@ -35,13 +35,14 @@ export function OpticalTunnel() {
           {
             scale: 0.22 + i * 0.07,
             rotate: dir * 6,
-            opacity: 0.14 + (i / RING_COUNT) * 0.52,
+            opacity: 0.16 + (i / RING_COUNT) * 0.52,
           },
           {
-            scale: 1.55 + i * 0.24,
-            rotate: dir * -28,
-            opacity: i < 4 ? 0.88 : 0.22,
-            ease: 'power1.in',
+            scale: 1.65 + i * 0.26,
+            rotate: dir * -32,
+            opacity: i < 4 ? 0.9 : 0.18,
+            duration: 1,
+            ease: 'none',
           },
           0,
         );
@@ -49,22 +50,23 @@ export function OpticalTunnel() {
 
       tl.fromTo(
         `.${styles.kicker}`,
-        { y: -12, opacity: 1 },
-        { y: -76, opacity: 0.15, ease: 'power1.in' },
-        0.1,
+        { y: 12, opacity: 0.35 },
+        { y: -76, opacity: 0.1, duration: 1, ease: 'none' },
+        0,
       );
 
       tl.fromTo(
         `.${styles.centerWord}`,
-        { scale: 0.58, opacity: 0, y: 18 },
-        { scale: 1.0, opacity: 1, y: 0, ease: 'power2.out' },
-        0.05,
+        { scale: 0.62, opacity: 0, y: 18 },
+        { scale: 1.0, opacity: 1, y: 0, duration: 0.38, ease: 'power1.out' },
+        0,
       );
 
+      // Brief beat at full opacity (0.38 -> 0.56) while rings keep moving, then zoom out
       tl.to(
         `.${styles.centerWord}`,
-        { scale: 1.42, opacity: 0, y: -14, ease: 'power2.in' },
-        0.72,
+        { scale: 1.52, opacity: 0, y: -16, duration: 0.44, ease: 'power1.in' },
+        0.56,
       );
     }, el);
 

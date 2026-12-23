@@ -48,6 +48,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-theme="dark"
+      data-loading="true"
       suppressHydrationWarning
       className={`${displayFont.variable} ${sansFont.variable} ${handFont.variable} ${monoFont.variable}`}
     >

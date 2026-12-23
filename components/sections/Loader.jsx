@@ -21,6 +21,7 @@ export function Loader({ onComplete, onReveal }) {
   const triggerExit = () => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    delete document.documentElement.dataset.loading;
     setPercent(100);
     setPhase('opening');
     if (onReveal) onReveal();
@@ -34,11 +35,13 @@ export function Loader({ onComplete, onReveal }) {
 
   useEffect(() => {
     if (reducedMotion) {
+      delete document.documentElement.dataset.loading;
       if (onReveal) onReveal();
       if (onComplete) onComplete();
       return undefined;
     }
 
+    document.documentElement.dataset.loading = 'true';
     window.__lenis?.stop?.();
     document.body.style.overflow = 'hidden';
 
@@ -311,6 +314,7 @@ export function Loader({ onComplete, onReveal }) {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('mouseleave', onPointerLeave);
+      delete document.documentElement.dataset.loading;
       window.__lenis?.start?.();
       document.body.style.overflow = '';
     };

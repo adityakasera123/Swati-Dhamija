@@ -104,7 +104,12 @@ export function KindWords() {
                     }}
                     whileDrag={{ rotate: 6, scale: 1.03, cursor: 'grabbing' }}
                   >
-                    <span className={styles.tag}>{card.tag}</span>
+                    <div className={styles.cardHeader}>
+                      <span className={styles.tag}>{card.tag}</span>
+                      <span className={styles.quoteMark} aria-hidden="true">
+                        &ldquo;
+                      </span>
+                    </div>
                     <p className={styles.quote}>{card.quote}</p>
                     <footer>
                       <strong>{card.author}</strong>

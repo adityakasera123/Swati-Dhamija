@@ -83,7 +83,7 @@ export function Brands() {
       <div className={styles.container}>
         <div className={styles.header}>
           <span className={styles.eyebrow}>05 / Brands</span>
-          <span className="placeholder-tag">Speed &amp; skew follow scroll · Empty `brands` to hide</span>
+          <span className={styles.subNote}>Launches, retainers &amp; integrated teams</span>
         </div>
       </div>
 

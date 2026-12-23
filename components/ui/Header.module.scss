@@ -12,7 +12,9 @@
   justify-content: space-between;
   padding: 1.15rem $gutter-desktop;
   pointer-events: none;
-  transition: background-color 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+  transition: background-color 0.35s ease, border-color 0.35s ease, padding 0.35s ease,
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   border-bottom: 1px solid transparent;
 
   @include respond-below($bp-md) {
@@ -21,6 +23,16 @@
 
   > * {
     pointer-events: auto;
+  }
+}
+
+:global(html[data-loading='true']) .header {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-14px);
+
+  > * {
+    pointer-events: none;
   }
 }
 

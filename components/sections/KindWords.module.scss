@@ -148,12 +148,34 @@
 .cardTop {
   cursor: grab;
   border-color: var(--accent);
+  background: radial-gradient(
+      circle at 90% 10%,
+      color-mix(in srgb, var(--accent) 8%, transparent) 0%,
+      transparent 55%
+    ),
+    var(--bg-elevated);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .tag {
   @include mono-label;
   font-size: 0.62rem;
   color: var(--accent);
+}
+
+.quoteMark {
+  font-family: $font-display;
+  font-size: 2.8rem;
+  line-height: 0.6;
+  color: var(--accent);
+  opacity: 0.45;
+  user-select: none;
 }
 
 .quote {

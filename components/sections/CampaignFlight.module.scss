@@ -47,6 +47,10 @@
   font-size: clamp(2.8rem, 6.2vw, 5.4rem);
   margin: 0.2rem 0 0;
   color: var(--ink);
+
+  [data-theme='light'] & {
+    color: $accent-crimson;
+  }
 }
 
 .scrollHint {
@@ -108,6 +112,10 @@
     @include poster-heading;
     font-size: clamp(1.65rem, 2.8vw, 2.45rem);
     margin: 0;
+
+    [data-theme='light'] & {
+      color: #1b1917;
+    }
   }
 }
 
@@ -197,6 +205,11 @@
   font-weight: 600;
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 
+  [data-theme='light'] & {
+    background: $accent-orange;
+    color: #121214;
+  }
+
   &:hover {
     background: var(--accent);
     color: var(--accent-ink);
@@ -230,6 +243,10 @@
   @include poster-heading;
   font-size: clamp(2.9rem, 11vw, 4.4rem);
   margin: 0.3rem 0 0.4rem;
+
+  [data-theme='light'] & {
+    color: $accent-crimson;
+  }
 }
 
 .mobileHint {
