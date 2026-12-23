@@ -1,0 +1,25 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.wrap {
+  width: 100%;
+  overflow: hidden;
+  padding-block: clamp(1rem, 2.5vw, 2.25rem);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.svg {
+  width: 100%;
+  height: clamp(92px, 12vw, 156px);
+  display: block;
+}
+
+.waveText {
+  font-family: $font-display;
+  font-size: 72px;
+  font-weight: 900;
+  text-transform: uppercase;
+  fill: var(--ink);
+  letter-spacing: 0.02em;
+}

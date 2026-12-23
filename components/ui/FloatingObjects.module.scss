@@ -1,0 +1,53 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.obj {
+  position: absolute;
+  color: var(--ink);
+  opacity: 0.22;
+  will-change: transform;
+
+  [data-theme='light'] & {
+    opacity: 0.18;
+  }
+
+  @include respond-below($bp-md) {
+    opacity: 0.14;
+  }
+}
+
+.objRing {
+  top: 18%;
+  left: 6%;
+  width: clamp(44px, 4.5vw, 66px);
+  height: clamp(44px, 4.5vw, 66px);
+}
+
+.objCross {
+  top: 56%;
+  right: 5%;
+  width: clamp(34px, 3.2vw, 48px);
+  height: clamp(34px, 3.2vw, 48px);
+}
+
+.objSpark {
+  bottom: 22%;
+  left: 8%;
+  width: clamp(32px, 3vw, 44px);
+  height: clamp(32px, 3vw, 44px);
+}
+
+.objArc {
+  top: 34%;
+  right: 11%;
+  width: clamp(44px, 4vw, 60px);
+  height: clamp(44px, 4vw, 60px);
+}

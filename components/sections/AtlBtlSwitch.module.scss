@@ -1,0 +1,217 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding-block: clamp(5.5rem, 12vh, 10rem);
+  border-top: 1px solid var(--line);
+}
+
+.container {
+  @include container;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.eyebrow {
+  @include mono-label;
+  display: block;
+  margin-bottom: 0.55rem;
+  color: var(--ink-muted);
+}
+
+.title {
+  @include poster-heading;
+  font-size: clamp(3.4rem, 9vw, 7.6rem);
+  margin: 0 0 0.65rem;
+  line-height: 0.92;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.titleSpark {
+  width: clamp(30px, 4vw, 52px);
+  height: clamp(30px, 4vw, 52px);
+  flex-shrink: 0;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 32rem;
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+}
+
+.toggleShell {
+  display: inline-flex;
+  padding: 0.34rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  gap: 0.2rem;
+}
+
+.tabBtn {
+  position: relative;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  @include mono-label;
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  transition: color 0.3s ease;
+}
+
+.tabActive {
+  color: var(--accent-ink);
+}
+
+.activePill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  z-index: 0;
+}
+
+.tabLabel {
+  position: relative;
+  z-index: 1;
+}
+
+/* ATL Billboard Wall */
+.billboardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.billboardCard {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #111;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.06);
+  }
+}
+
+.billboardOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(10, 10, 11, 0.88) 0%, rgba(10, 10, 11, 0.14) 62%);
+  color: #f2efe8;
+
+  h3 {
+    @include poster-heading;
+    font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+    margin: 0.3rem 0 0.25rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: rgba(242, 239, 232, 0.78);
+  }
+}
+
+.billboardTag {
+  @include mono-label;
+  font-size: 0.6rem;
+  color: $accent-lime;
+}
+
+/* BTL On-Ground Zine Collage Cards */
+.collageGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+
+  @include respond-below($bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.collageCard {
+  border-radius: 6px;
+  padding: 1.15rem;
+  color: #f2efe8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--card-shadow);
+  will-change: transform;
+}
+
+.collageNote {
+  font-family: $font-mono;
+  font-size: 0.73rem;
+  line-height: 1.45;
+  margin: 0;
+  color: rgba(242, 239, 232, 0.92);
+  min-height: 2.15em;
+
+  s {
+    color: $accent-orange;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.collageMedia {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.collageFooter {
+  h3 {
+    @include poster-heading;
+    font-size: clamp(1.25rem, 1.55vw, 1.52rem);
+    margin: 0 0 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba(242, 239, 232, 0.78);
+  }
+}

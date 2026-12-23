@@ -1,0 +1,22 @@
+Swati Dhamija — Animated Portfolio
+===================================
+
+NOTE ON node_modules:
+node_modules (~731 MB of Linux x64 binaries) and .next (~135 MB build cache)
+are excluded so this zip downloads cleanly and works on Windows, macOS, and Linux.
+All exact dependency versions are locked in package.json + package-lock.json.
+
+HOW TO RUN LOCALLY:
+1. Extract this zip folder.
+2. Open a terminal inside the extracted `portfolio` folder.
+3. Run:
+   npm install
+   npm run dev        (development server)
+   -- OR --
+   npm run build
+   npm run start      (production build)
+4. Open http://localhost:3000 in your browser.
+
+CUSTOMIZATION:
+- Replace portrait: public/face.png
+- Replace copy, links, metrics, brands, testimonials: data/content.js

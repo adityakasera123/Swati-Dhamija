@@ -1,0 +1,34 @@
+// Design tokens — Art Direction for Swati Dhamija Portfolio
+// Night (default): #0A0A0B ground, #F2EFE8 ink, #FF5A1F primary accent, #C8FF3D rare second accent
+// Day (mood switch): warm archival paper #F4F0E8, obsidian ink #121214
+
+$accent-orange: #ff5a1f;
+$accent-lime: #c8ff3d;
+$accent-crimson: #7b1113;
+
+// Font variables mapped via next/font/google in app/layout.jsx
+$font-display: var(--font-display), 'Big Shoulders', sans-serif;
+$font-sans: var(--font-sans), 'Plus Jakarta Sans', system-ui, sans-serif;
+$font-hand: var(--font-hand), 'Caveat', cursive;
+$font-mono: var(--font-mono), 'IBM Plex Mono', monospace;
+
+// Breakpoints
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1536px;
+
+// Spacing scale
+$container-max: 1480px;
+$gutter-desktop: clamp(1.5rem, 4vw, 4rem);
+$gutter-mobile: 1.25rem;
+$section-pad: clamp(5rem, 11vh, 10rem);
+
+// Z-index layers
+$z-grain: 90;
+$z-header: 60;
+$z-menu: 80;
+$z-modal: 100;
+$z-loader: 120;
+$z-cursor: 140;

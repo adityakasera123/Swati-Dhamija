@@ -1,0 +1,188 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding-block: clamp(5.5rem, 12vh, 10rem);
+  border-top: 1px solid var(--line);
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  @include mono-label;
+  color: var(--ink-muted);
+}
+
+.handAccent {
+  @include hand-note;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  color: var(--accent);
+}
+
+.title {
+  @include poster-heading;
+  font-size: clamp(3.4rem, 9vw, 7.6rem);
+  margin: 0 0 clamp(3rem, 6vw, 5rem);
+}
+
+.timeline {
+  position: relative;
+  padding-block: 1rem;
+}
+
+.spineSvg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 110px;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+
+  @include respond-below($bp-md) {
+    left: 20px;
+    width: 40px;
+    transform: none;
+  }
+}
+
+.items {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.milestone {
+  position: relative;
+  width: 50%;
+  padding-inline: clamp(1.5rem, 4vw, 3.5rem);
+
+  @include respond-below($bp-md) {
+    width: 100%;
+    padding-left: 3.75rem;
+    padding-right: 0;
+  }
+}
+
+.left {
+  align-self: flex-start;
+  text-align: right;
+
+  .cardTop {
+    justify-content: flex-end;
+  }
+
+  .dot {
+    right: -7px;
+  }
+
+  @include respond-below($bp-md) {
+    text-align: left;
+
+    .cardTop {
+      justify-content: flex-start;
+    }
+
+    .dot {
+      left: 33px;
+      right: auto;
+    }
+  }
+}
+
+.right {
+  align-self: flex-end;
+  text-align: left;
+
+  .dot {
+    left: -7px;
+  }
+
+  @include respond-below($bp-md) {
+    .dot {
+      left: 33px;
+    }
+  }
+}
+
+.dot {
+  position: absolute;
+  top: 2rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.card {
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  h3 {
+    @include poster-heading;
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    margin: 0.25rem 0 0;
+  }
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stepNum {
+  @include mono-label;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.org {
+  @include mono-label;
+  font-size: 0.64rem;
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.summary {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.note {
+  @include hand-note;
+  font-size: 1.45rem;
+  color: var(--accent);
+  margin-top: 0.2rem;
+}

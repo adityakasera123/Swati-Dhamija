@@ -1,0 +1,195 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem $gutter-desktop;
+  pointer-events: none;
+  transition: background-color 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+  border-bottom: 1px solid transparent;
+
+  @include respond-below($bp-md) {
+    padding: 0.95rem $gutter-mobile;
+  }
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.headerOpen {
+  z-index: $z-menu + 5;
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.scrolled {
+  padding-block: 0.78rem;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: $font-display;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+
+  .brand:hover & {
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+
+.wordmark {
+  @include mono-label;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+
+  @include respond-below($bp-sm) {
+    display: none;
+  }
+}
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  @include mono-label;
+  font-size: 0.66rem;
+  color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-menu;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: 6rem $gutter-desktop 2.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @include respond-below($bp-md) {
+    padding: 5rem $gutter-mobile 2rem;
+  }
+}
+
+.overlayInner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: $container-max;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.navItem {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(0.85rem, 2vh, 1.4rem) 0;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.3s ease, padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    color: var(--accent);
+    padding-left: 0.85rem;
+
+    .navArrow {
+      transform: translate(4px, -4px);
+    }
+  }
+}
+
+.navIndex {
+  @include mono-label;
+  color: var(--ink-muted);
+}
+
+.navLabel {
+  @include poster-heading;
+  font-size: clamp(2.6rem, 6.5vw, 5.4rem);
+}
+
+.navArrow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overlayFooter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: 2rem;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+}
+
+.metaLabel {
+  @include mono-label;
+  color: var(--ink-muted);
+  font-size: 0.64rem;
+}

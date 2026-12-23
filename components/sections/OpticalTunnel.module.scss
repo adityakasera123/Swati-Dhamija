@@ -1,0 +1,90 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.tunnelRunway {
+  position: relative;
+  height: 135vh;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.stickyViewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: min(62vw, 620px);
+    height: min(62vw, 620px);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--accent) 12%, transparent) 0%,
+      transparent 68%
+    );
+    pointer-events: none;
+  }
+}
+
+.ringsLayer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  width: min(56vw, 560px);
+  height: min(56vw, 560px);
+  border-radius: 18%;
+  border: 1.5px solid var(--line-strong);
+  will-change: transform, opacity;
+}
+
+.ringAccent {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.centerCopy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  pointer-events: none;
+}
+
+.kicker {
+  @include mono-label;
+  color: var(--accent);
+  font-size: 0.68rem;
+}
+
+.centerWord {
+  margin: 0;
+  @include poster-heading;
+  font-size: clamp(3.4rem, 10vw, 8.8rem);
+  line-height: 0.96;
+  white-space: nowrap;
+  color: var(--ink);
+  will-change: transform, opacity;
+}
+
+.reducedBanner {
+  padding: 2.5rem $gutter-desktop;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  @include mono-label;
+  color: var(--accent);
+}

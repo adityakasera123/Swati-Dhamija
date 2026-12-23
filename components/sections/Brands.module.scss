@@ -1,0 +1,71 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.brands {
+  padding-block: clamp(4.5rem, 9vw, 7rem);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.eyebrow {
+  @include mono-label;
+  color: var(--ink-muted);
+}
+
+.track {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 0.45rem;
+}
+
+.row {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 2.75rem;
+  will-change: transform;
+
+  @include reduced-motion {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: $gutter-desktop;
+  }
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.75rem;
+  @include poster-heading;
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.itemOutline {
+  @include poster-heading;
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--ink-faint);
+  white-space: nowrap;
+}
+
+.spark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}

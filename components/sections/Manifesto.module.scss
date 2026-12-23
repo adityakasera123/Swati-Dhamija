@@ -1,0 +1,102 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.manifesto {
+  padding-block: clamp(6rem, 14vh, 12rem);
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.eyebrow {
+  @include mono-label;
+  color: var(--ink-muted);
+}
+
+.handNote {
+  @include hand-note;
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  color: var(--accent);
+}
+
+.outlineStage {
+  position: relative;
+  display: inline-block;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.outlineStack {
+  position: relative;
+  display: grid;
+
+  > span {
+    grid-area: 1 / 1;
+    @include poster-heading;
+    font-size: clamp(3.6rem, 13vw, 12.2rem);
+    letter-spacing: -0.02em;
+    line-height: 0.85;
+    user-select: none;
+  }
+}
+
+.outlineStroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line-strong);
+}
+
+.outlineFill {
+  color: var(--accent);
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+
+  @include reduced-motion {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+.underline {
+  width: clamp(180px, 34vw, 400px);
+  margin-top: 0.15rem;
+}
+
+.copyBlock {
+  max-width: 100%;
+}
+
+.statement {
+  margin: 0;
+  max-width: 26ch;
+  font-family: $font-sans;
+  font-weight: 600;
+  font-size: clamp(1.85rem, 4.2vw, 3.6rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+.word {
+  display: inline-block;
+  color: var(--ink);
+  will-change: opacity, transform;
+  margin-right: 0.22em;
+
+  @include reduced-motion {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.wordAccent {
+  color: var(--accent);
+}

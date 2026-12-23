@@ -1,0 +1,169 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.eyebrow {
+  @include mono-label;
+  color: var(--ink-muted);
+}
+
+.counter {
+  @include mono-label;
+  font-size: 0.64rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.zone {
+  position: relative;
+  min-height: clamp(240px, 32vh, 320px);
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--accent) 6%, transparent) 0%,
+      transparent 68%
+    ),
+    var(--bg-elevated);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  user-select: none;
+  transition: border-color 0.35s ease, background-color 0.35s ease;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.cornerTl {
+  top: 12px;
+  left: 12px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.cornerTr {
+  top: 12px;
+  right: 12px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.cornerBl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.cornerBr {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.kicker {
+  @include mono-label;
+  font-size: 0.62rem;
+  color: var(--accent);
+}
+
+.prompt {
+  @include hand-note;
+  font-size: clamp(1.5rem, 2.7vw, 2.35rem);
+  margin: 0.35rem 0 0;
+  color: var(--ink);
+}
+
+.trailLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.trailImg {
+  position: absolute;
+  width: 172px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+  transform: translate(-50%, -50%) rotate(var(--rot)) scale(1);
+  animation: trailPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes trailPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(0.45);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(1.02);
+  }
+  72% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58%) rotate(var(--rot)) scale(0.78);
+  }
+}
+
+.staticStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  width: 100%;
+  margin-top: 1.25rem;
+
+  @include respond-below($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+}

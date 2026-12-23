@@ -1,0 +1,193 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.contact {
+  padding-block: clamp(5.5rem, 12vh, 9.5rem) 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.container {
+  @include container;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  @include mono-label;
+  color: var(--ink-muted);
+}
+
+.availabilityPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  @include mono-label;
+  font-size: 0.62rem;
+  color: var(--ink);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+
+.availDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px rgba(200, 255, 61, 0.7);
+}
+
+.heroRow {
+  margin-block: clamp(2.2rem, 5vw, 4.2rem);
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.headlineWrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.headline {
+  @include poster-heading;
+  font-size: clamp(5rem, 17vw, 15.2rem);
+  line-height: 0.78;
+  margin: 0;
+}
+
+.underline {
+  width: clamp(220px, 42vw, 520px);
+  margin-top: 0.35rem;
+}
+
+.handNote {
+  @include hand-note;
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  color: var(--accent);
+  padding-bottom: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.star {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+
+  [data-theme='light'] & path {
+    fill: var(--accent);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.1rem 2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  @include mono-label;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: var(--accent-2);
+  }
+}
+
+.emailCopy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.02rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  @include mono-label;
+  color: var(--ink);
+  transition: border-color 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.metaGrid {
+  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+}
+
+.metaLabel {
+  @include mono-label;
+  font-size: 0.62rem;
+  color: var(--ink-muted);
+}
+
+.linkRow {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+
+  a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.clockLine {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.clockValue {
+  font-family: $font-mono;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.colophon p {
+  font-size: 0.82rem;
+}
